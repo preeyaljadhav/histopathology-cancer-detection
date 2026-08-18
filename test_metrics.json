@@ -1,0 +1,55 @@
+{
+  "n_train": 60000,
+  "n_val": 12000,
+  "n_test": 12000,
+  "epochs": 3,
+  "results": {
+    "ResNet-18": {
+      "test_auroc": 0.9491,
+      "threshold_0.5": {
+        "sensitivity": 0.8339,
+        "specificity": 0.9282,
+        "tn": 5562,
+        "fp": 430,
+        "fn": 998,
+        "tp": 5010
+      },
+      "high_sensitivity": {
+        "threshold": 0.1021,
+        "sensitivity": 0.9501,
+        "specificity": 0.7235,
+        "tn": 4335,
+        "fp": 1657,
+        "fn": 300,
+        "tp": 5708
+      }
+    },
+    "EfficientNet-B0": {
+      "test_auroc": 0.9639,
+      "threshold_0.5": {
+        "sensitivity": 0.8359,
+        "specificity": 0.9606,
+        "tn": 5756,
+        "fp": 236,
+        "fn": 986,
+        "tp": 5022
+      },
+      "high_sensitivity": {
+        "threshold": 0.049,
+        "sensitivity": 0.9502,
+        "specificity": 0.7642,
+        "tn": 4579,
+        "fp": 1413,
+        "fn": 299,
+        "tp": 5709
+      }
+    }
+  },
+  "gradcam_findings": {
+    "correct_detections": "Attention localizes on dense nuclei clusters; less focused on lower-confidence predictions.",
+    "false_negatives": "Near-flat activation on diffuse uniformly-infiltrated tissue \u2014 no local contrast to detect.",
+    "false_positives": "Strong activation on fibrous stromal bands and tissue interfaces rather than nuclei.",
+    "interpretation": "Model keys on localized structural disruption rather than tumor morphology, explaining confident errors in both directions.",
+    "next_step": "Center-crop tiles to the 32x32 labeled region, since attention fell outside the region that determines the label."
+  }
+}
